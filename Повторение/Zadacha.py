@@ -53,7 +53,7 @@ async def start_command(message: Message, state: FSMContext):
 @dp.message(States.waiting_number_one)
 async def process_name(message: Message, state: FSMContext):
 
-    await message.answer(f"Введите 2 число")
+    await message.answer("Введите 2 число")
 
     await state.set_state(States.waiting_number_two)
 
