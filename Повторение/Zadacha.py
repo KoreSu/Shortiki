@@ -65,7 +65,7 @@ async def process_age(message: Message, state: FSMContext):
     temp_data = await state.get_data()
     print(temp_data["first"])
 
-    await message.answer(f"{temp_data["first"]} + {message.text}")
+    await message.answer({temp_data["first"]} + {message.text})
 
     await state.clear()  
 
