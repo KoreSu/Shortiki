@@ -48,7 +48,7 @@ async def handle_btn3(callback: CallbackQuery, state: FSMContext):
     await callback.message.answer("Введите число")
     await state.set_state(States.waiting_number_one)
 
-@dp.callback.query(States.waiting_number_one)
+@dp.callback_query(States.waiting_number_one)
 async def handle_btn3(callback: CallbackQuery, state: FSMContext):
 
     await callback.message.answer("Введите 2 число")
