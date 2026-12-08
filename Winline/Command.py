@@ -11,8 +11,8 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
-from keyboard import main_keyboard
-from keyboard import winline_keyboard
+from Keyboard import main_keyboard
+from Keyboard import winline_keyboard
 
 load_dotenv()
 
