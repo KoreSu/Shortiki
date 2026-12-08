@@ -29,7 +29,9 @@ async def main():
     bot = Bot(token=tg_bot_token)
     await dp.start_polling(bot)
 
-
+@dp.message(F.text=="/start")
+async def cmd_start(message: Message):
+    await message.answer("Добро пожаловать в бота", reply_markup=main_keyboard)
 
 @dp.message(F.text=='Подменю_1')
 async def button_one(message: Message):
