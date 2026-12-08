@@ -48,22 +48,22 @@ async def handle_btn3(callback: CallbackQuery, state: FSMContext):
     await callback.message.answer("Введите число")
     await state.set_state(States.waiting_number_one)
 
-@dp.callback_query(States.waiting_number_one)
-async def handle_btn3(callback: CallbackQuery, state: FSMContext):
+@dp.message(States.waiting_number_one)
+async def handle_first_number(message: Message, state: FSMContext):
 
-    await callback.message.answer("Введите 2 число")
+    await message.answer("Введите 2 число")
 
     await state.set_state(States.waiting_number_two)
 
-    await state.update_data(first=callback.message.text)
+    await state.update_data(first=message.text)
 
-@dp.callback_query(States.waiting_number_two)
-async def process_age(callback: CallbackQuery, state: FSMContext):
+@dp.message(States.waiting_number_two)
+async def process_age(message: Message, state: FSMContext):
 
     temp_data = await state.get_data()
     print(temp_data["first"])
 
-    await callback.message.answer(temp_data["first"] + callback.message.text)
+    await message.answer(temp_data["first"] + message.text)
 
     await state.clear()  
 
