@@ -67,10 +67,10 @@ async def process_age(message: Message, state: FSMContext):
 
     await state.clear()  
 
-@dp.callback_query(F.data=="pod3")
+@dp.callback_query(F.data == "Pod3")
 async def pod3(callback: CallbackQuery):
     await callback.message("Нажато Главное меню")
-    await callback.message.answer("Главное меню",reply_markup=main_keyboard)
+    await callback.message.answer("Главное меню", reply_markup=main_keyboard)
 
 if __name__ == "__main__":
     asyncio.run(main())
