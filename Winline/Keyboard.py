@@ -19,3 +19,9 @@ winline_keyboard = InlineKeyboardMarkup(inline_keyboard=[
   ]
 ])
 
+cancel_keyboard = InlineKeyboardMarkup(inline_keyboard=[
+  [
+  InlineKeyboardButton(text='ОТМЕНА',callback_data="Pod3"),
+  ],
+
+])

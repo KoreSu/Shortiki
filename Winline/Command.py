@@ -15,6 +15,7 @@ from Keyboard import main_keyboard
 from Keyboard import winline_keyboard
 from aiogram.types import CallbackQuery
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
+from Keyboard import cancel_keyboard
 load_dotenv()
 
 dp = Dispatcher(storage=MemoryStorage())
@@ -45,8 +46,9 @@ async def handle_btn1(callback: CallbackQuery):
 async def handle_btn3(callback: CallbackQuery, state: FSMContext):
 
     await callback.answer("Нажато СЛОЖИТЬ")
-    await callback.message.edit_text("Введите число", reply_markup=main_keyboard)
+    await callback.message.edit_text("Введите число", reply_markup=cancel_keyboard)
     await state.set_state(States.waiting_number_one)
+
 
 @dp.message(States.waiting_number_one)
 async def handle_first_number(message: Message, state: FSMContext):
