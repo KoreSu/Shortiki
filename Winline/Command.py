@@ -39,13 +39,13 @@ async def cmd_start(message: Message):
 @dp.callback_query(F.data == "btn1")
 async def handle_btn1(callback: CallbackQuery):
     await callback.answer("Нажато Подменю1")
-    await callback.message.edit.text("Зафиксировано нажатие на кнопку Подменю_1", reply_markup=winline_keyboard)
+    await callback.message.edit_text("Зафиксировано нажатие на кнопку Подменю_1", reply_markup=winline_keyboard)
 
 @dp.callback_query(F.data=='btn3')
 async def handle_btn3(callback: CallbackQuery, state: FSMContext):
 
     await callback.answer("Нажато СЛОЖИТЬ")
-    await callback.message.edit.text("Введите число", reply_markup=main_keyboard)
+    await callback.message.edit_text("Введите число", reply_markup=main_keyboard)
     await state.set_state(States.waiting_number_one)
 
 @dp.message(States.waiting_number_one)
